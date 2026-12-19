@@ -140,24 +140,61 @@ button:disabled {cursor:default;opacity:.5}
   .road button {height:100%}
 }
 
-.season-picker,.season-links {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
-.season-picker {margin:20px 0}
-.season-picker select {width:min(100%,370px)}
-.season-links {margin-top:24px}
+.season-links {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:24px}
+.season-picker {display:none}
+.league-layout {display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:20px;margin-top:20px}
+#leagueMenu {position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin;border:1px solid var(--line);background:#151412}
+#leagueMenu .kicker {padding:12px 14px;font-size:11px;background:#241e19}
+#leagueMenu button {display:block;width:100%;text-align:left;border:none;border-top:1px solid #342a22;background:transparent}
+#leagueMenu button:hover {background:#29211c}
+#leagueMenu button[aria-pressed=true] {box-shadow:inset 3px 0 #f4b35b;background:linear-gradient(90deg,#60351e99,#2d2119);color:#ffd598}
+#leagueMenu b {font-size:18px}
+#leagueMenu small {margin-top:1px}
 #seasonGuide h2 {margin-bottom:12px}
-.season-intro {max-width:82ch;margin-top:0}
-#seasonGuide h3 {font:26px/1.2 Georgia,serif;color:#ffdc9f;margin:30px 0 16px}
-.season-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.season-grid section {position:relative;padding:20px;border:1px solid var(--line);background:#121110}
-.season-grid.sequence section {background:linear-gradient(145deg,#32241a,#181512);border-top-color:#bd8746}
-#seasonGuide section h3 {margin:10px 0;font-size:23px;color:var(--ink)}
-.season-grid p {font-size:15px;margin:0;color:#cdbfae}
-.sequence section+section:before {content:'›';position:absolute;top:50%;left:-13px;transform:translate(-50%,-50%);font:28px Georgia;color:var(--gold)}
-.season-reward {border-left:2px solid #b88a49;padding:12px 18px;background:#30261c;color:#f5d6a5}
-@media(max-width:950px) {
-  .season-grid {grid-template-columns:1fr;gap:12px}
-  .sequence {gap:24px}
-  .sequence section+section:before {top:-13px;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+.season-intro {max-width:76ch;margin-top:0}
+#seasonGuide h3 {font:25px/1.2 Georgia,serif;color:#ffdc9f;margin:26px 0 14px}
+.season-changes {font-size:15px;margin:0;background:#131210;border:1px solid var(--line)}
+.season-changes div {display:grid;grid-template-columns:120px 1fr;padding:10px 16px}
+.season-changes div+div {border-top:1px solid #392e24}
+.season-changes dt {color:var(--gold);font-weight:600}
+.season-changes div:nth-child(2) dt {color:#b4cf9e}
+.season-changes div:last-child dt {color:#efaa93}
+.season-changes dd {margin:0;color:#ddd0ba}
+.season-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:0}
+.sequence li {position:relative;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,#32241a,#181512);border-top-color:#bd8746}
+.sequence span {font:12px system-ui;color:var(--gold);vertical-align:middle;margin-right:4px}
+#seasonGuide :is(.sequence,.league-feature) p {font-size:15px;margin:8px 0 0;color:#cdbfae}
+.sequence li+li:before {content:'›';position:absolute;top:50%;left:-12px;transform:translate(-50%,-50%);font:28px Georgia;color:var(--gold)}
+.league-feature {display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.payout {font-size:15px;color:#edca91;border-left:2px solid #996734;padding:5px 12px}
+.related-league {margin-top:18px;color:var(--gold)}
+.farm-jump {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;color:var(--gold);margin-bottom:20px;border-left:3px solid #bc8747}
+.farm-jump small {color:#d4c6b6}
+.overview-links {display:flex;gap:8px;flex-wrap:wrap}
+.overview-links button {font-size:14px;color:var(--gold);padding:8px 12px}
+#treeNames {margin-bottom:22px;font-size:15px}
+#treeNames summary {cursor:pointer;color:var(--gold)}
+#treeNames p {margin:8px 0}
+#armyFarm {margin-top:28px;padding:20px;border:1px solid var(--line);background:#201a15;scroll-margin-top:16px}
+#armyFarm h3 {font:26px Georgia,serif;margin:10px 0 16px}
+#farmGuide h3 {scroll-margin-top:16px}
+#farmGuide .overview-links:not(:empty) {margin-bottom:14px}
+@media(max-width:1090px) {
+  .league-layout {grid-template-columns:220px minmax(0,1fr)}
+  .season-grid {grid-template-columns:1fr}
+  .sequence li+li:before {top:-12px;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+}
+@media(max-width:850px) {
+  #leagueMenu {display:none}
+  .league-layout {display:block;margin-top:12px}
+  .season-picker {display:block;color:var(--sub);margin-top:16px;font-size:14px}
+  .season-picker select {display:block;width:100%;color:var(--ink);margin-top:5px;font-size:16px}
+}
+@media(max-width:600px) {
+  .season-changes div,.league-feature {grid-template-columns:1fr;gap:5px}
+  .league-feature {gap:12px}
+  #seasonGuide {overflow-wrap:anywhere}
+  #seasonGuide .choices button {padding:12px 7px;gap:9px}
 }
 
 @media(min-width:851px) and (max-width:1120px) {

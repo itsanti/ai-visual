@@ -203,8 +203,8 @@ byId('returnPath').onclick=()=>{
   originButton.scrollIntoView({block:'center'});
 };
 drawRoute(0);
-initLeagues();
-initFarm();
+const openLeague=initLeagues();
+const openFarm=initFarm();
 changeScope('paths');
 
 function setupBench(recipe, ids) {

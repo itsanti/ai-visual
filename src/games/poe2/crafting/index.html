@@ -36,10 +36,23 @@
         <div class="kicker">01 · Постоянный прогресс</div>
         <h2>Одно общее дерево и шесть отдельных</h2>
         <p>Выбери узел на схеме. У каждого дерева свои очки. Можно развивать все шесть механик параллельно, а состав следующей карты менять перед каждым запуском.</p>
+        <details id="treeNames">
+          <summary>Почему в обзоре восемь лиг, а здесь шесть механик?</summary>
+          <p>В обзоре собрана история сезонов, а на схеме — деревья прокачки. Breach, Ritual и Delirium называются одинаково в обеих вкладках.</p>
+          <p>Runes of Aldur и Expedition делят дерево Expedition. Ищи Fate of the Vaal под названием Temple, а Rise of the Abyssals — под названием Abyss.</p>
+          <p>В Conquerors of Wraeclast ты развиваешь армию отдельно от этих деревьев.</p>
+        </details>
         <div class="farm-layout">
           <div id="atlasWheel" role="group" aria-label="Деревья Атласа"></div>
           <div id="farmGuide" aria-live="polite"></div>
         </div>
+        <section id="armyFarm" tabindex="-1">
+          <div class="kicker">Текущая лига · отдельный прогресс</div>
+          <h3>Conquerors of Wraeclast</h3>
+          <div class="farm-path"><span>Сбор припасов</span><i>→</i><span>Найм у Варрика</span><i>→</i><span>Осада замка</span></div>
+          <p>За материалами перековки отправляйся в сокровищницы замков. Чтобы параллельно открывать карты Атласа, выдай командиру войска и путевые камни.</p>
+          <div class="overview-links"></div>
+        </section>
       </article>
       <article id="mapDevice">
         <div class="kicker">02 · План фарма</div>
@@ -82,7 +95,10 @@
     </section>
     <section id="seasons" hidden aria-label="Обзор лиг">
       <label class="season-picker">Выбрать лигу <select id="season"></select></label>
-      <div id="seasonGuide" aria-live="polite"></div>
+      <div class="league-layout">
+        <div id="leagueMenu" role="group" aria-label="Лиги и механики"></div>
+        <article id="seasonGuide" aria-live="polite"></article>
+      </div>
     </section>
     <section id="paths" aria-label="Крафт по цели">
       <div id="goals" role="group" aria-label="Что хочешь сделать?">

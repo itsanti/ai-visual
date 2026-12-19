@@ -17,7 +17,7 @@ const farmTrees = [
     name:'Temple', loot:'Валюта ваал', color:'#e6ab68',
     title:'Храм ваал · риск и качество',
     progress:'На северо-востоке найди Лира Ваал. Карты города дают очки Fate of the Vaal. Продвигайся по храму к Атзири.',
-    action:'Табличка добавляет маяки ваал. Собери энергию, построй маршрут по комнатам и отправляйся за наградами в храм. Для повторного осквернения охоться на Архитектора.',
+    action:'Табличка добавляет маяки ваал. Собери энергию, построй маршрут по комнатам и отправляйся за наградами в храм. Для повторного осквернения найди устройство Corruption Instiller и забери Architect’s Orb.',
     crafts:[['c43','Vaal Infusers','Подними качество выше обычного предела.'],['c34','Architect’s Orb','Повторно оскверни предмет с риском его потерять.']]
   },
   {
@@ -119,6 +119,16 @@ function initFarm() {
   const city=byId('cityBonus');
   const slots=[];
   let capacity=2;
+  function addOverviews(container,tree) {
+    seasons.forEach(({name,tree:source=name},index)=>{
+      if(source!==tree) return;
+      const link=document.createElement('button');
+      link.textContent='← Обзор · '+name;
+      link.onclick=()=>openLeague(index);
+      container.append(link);
+    });
+  }
+  addOverviews(byId('armyFarm').querySelector('.overview-links'),null);
   const nodes=farmTrees.map(({name,loot,color},i)=>{
     const node=document.createElement('button');
     node.style.setProperty('--tone',color);
@@ -133,11 +143,13 @@ function initFarm() {
     const tree=farmTrees[i];
     const path=i ? ['Задания и карты','Очки '+tree.name,'Бонусы механики'] :
       ['Первая башня','Крепость','75 очков'];
-    guide.innerHTML=`<h3>${tree.title}</h3>
+    guide.innerHTML=`<h3 tabindex="-1">${tree.title}</h3>
+      <div class="overview-links"></div>
       <div class="farm-path">${path.map(label=>`<span>${label}</span>`).join('<i>→</i>')}</div>
       <div class="kicker">Откуда очки</div><p>${tree.progress}</p>
       <div class="kicker">${i?'Как добыть материалы':'Куда вложить'}</div><p>${tree.action}</p>
       <div class="choices"></div><button class="try-map"></button>`;
+    addOverviews(guide.querySelector('.overview-links'),tree.name);
     for(const [id,title,body] of tree.crafts) {
       const button=document.createElement('button');
       button.innerHTML=`${icon(id)}<span><b>${title}</b><small>${body}</small></span><i>›</i>`;
@@ -259,4 +271,14 @@ function initFarm() {
   city.onchange=update;
   chooseGoal(0);
   inspect(0);
+  return tree=>{
+    changeScope('farm');
+    let target=byId('armyFarm');
+    if(tree!==null) {
+      inspect(farmTrees.findIndex(t=>t.name===tree));
+      target=guide.querySelector('h3');
+    }
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  };
 }
