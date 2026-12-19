@@ -9,6 +9,7 @@
   <script defer src="materials.js"></script>
   <script defer src="recipes.js"></script>
   <script defer src="routes.js"></script>
+  <script defer src="leagues.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -21,12 +22,17 @@
     </div>
   </header>
   <main class="wrap">
-    <div id="scope" role="group" aria-label="Набор механик">
+    <div id="scope" role="group" aria-label="Разделы атласа">
       <button value="paths" aria-pressed="true">Пути крафта</button>
       <button value="all" aria-pressed="false">Все механики</button>
       <button value="base" aria-pressed="false">Базовый крафт</button>
       <button value="league" aria-pressed="false">Механики лиги</button>
+      <button value="seasons" aria-pressed="false">Обзор лиг</button>
     </div>
+    <section id="seasons" hidden aria-label="Обзор лиг">
+      <label class="season-picker">Выбрать лигу <select id="season"></select></label>
+      <div id="seasonGuide" aria-live="polite"></div>
+    </section>
     <section id="paths" aria-label="Крафт по цели">
       <div id="goals" role="group" aria-label="Что хочешь сделать?">
       </div>
@@ -50,7 +56,7 @@
     </div>
     <footer id="sources">
       <h2>Источники и версия</h2>
-      <p>Срез данных PoE 2 на 19 декабря 2026 г. по доступным заметкам до 1.0.0c. Раздел лиги охватывает материалы из сокровищниц замков. Изменения общих механик в 1.0 относятся к базовому крафту.</p>
+      <p>Срез данных PoE 2 на 19 декабря 2026 г. по доступным заметкам до 1.0.0c. «Механики лиги» показывает перековку в Conquerors of Wraeclast. Выбор архивной лиги меняет только обзор.</p>
       <p>Фильтр показывает семейства операций для выбранного класса. Точная применимость зависит от базы, уровня предмета, свободных мест и уже имеющихся свойств. В карточках ссылки ведут к описаниям материалов и таблицам модификаторов.</p>
       <div id="refs"></div>
       <p>Неофициальный справочник. Названия и данные — PoE2DB, значки предметов — Grinding Gear Games через PoE2DB.</p>

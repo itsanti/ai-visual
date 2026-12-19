@@ -123,9 +123,10 @@ function changeScope(value, target=null) {
   scope=value;
   for(const button of byId('scope').children) button.setAttribute('aria-pressed',String(button.value===scope));
   byId('paths').hidden=value!=='paths';
-  byId('catalog').hidden=value==='paths';
+  byId('seasons').hidden=value!=='seasons';
+  byId('catalog').hidden=value==='paths' || value==='seasons';
   byId('returnPath').hidden=!target;
-  if(value==='paths') return;
+  if(byId('catalog').hidden) return;
   group.value='';
   group.disabled=scope==='league';
   group.options[1].disabled=scope==='base';
@@ -153,6 +154,13 @@ byId('refs').innerHTML=['Stackable_Currency','Forgemarks','Bloodmarks','Essence'
   '<a href="https://poe2crafting.com/guides/poe2-reforging-bench-forgemarks">PoE2 Crafting · метки ↗</a>' +
   '<a href="https://mobalytics.gg/poe-2/guides/vaal-corrupting">Mobalytics · осквернение ↗</a>';
 let originButton;
+function openRecipe(button,recipe) {
+  originButton=button;
+  byId('returnPath').textContent=button.closest('#seasons') ? '← Вернуться к обзору лиги' : '← Вернуться к маршруту';
+  query.value='';
+  item.value='';
+  changeScope('all',recipe);
+}
 function drawRoute(index) {
   const route=routes[index];
   const goals=byId('goals');
@@ -170,12 +178,7 @@ function drawRoute(index) {
       const recipe=recipes.find(r=>r.ids.includes(id) && (!targets || r.targets===targets));
       const button=document.createElement('button');
       button.innerHTML=`${icon(id)}<span><b>${label}</b><small>${explanation}</small></span><i>›</i>`;
-      button.onclick=()=>{
-        originButton=button;
-        query.value='';
-        item.value='';
-        changeScope('all',recipe);
-      };
+      button.onclick=()=>openRecipe(button,recipe);
       step.querySelector('.choices').append(button);
     }
     byId('route').append(step);
@@ -192,11 +195,12 @@ routes.forEach((route,index)=>{
   byId('goals').append(button);
 });
 byId('returnPath').onclick=()=>{
-  changeScope('paths');
+  changeScope(originButton.closest('#seasons') ? 'seasons' : 'paths');
   originButton.focus({preventScroll:true});
   originButton.scrollIntoView({block:'center'});
 };
 drawRoute(0);
+initLeagues();
 changeScope('paths');
 
 function setupBench(recipe, ids) {
