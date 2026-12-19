@@ -124,7 +124,8 @@ function changeScope(value, target=null) {
   for(const button of byId('scope').children) button.setAttribute('aria-pressed',String(button.value===scope));
   byId('paths').hidden=value!=='paths';
   byId('seasons').hidden=value!=='seasons';
-  byId('catalog').hidden=value==='paths' || value==='seasons';
+  byId('farm').hidden=value!=='farm';
+  byId('catalog').hidden=['paths','seasons','farm'].includes(value);
   byId('returnPath').hidden=!target;
   if(byId('catalog').hidden) return;
   group.value='';
@@ -153,10 +154,12 @@ byId('refs').innerHTML=['Stackable_Currency','Forgemarks','Bloodmarks','Essence'
   .map(slug=>reference(slug,slug.replaceAll('_',' '))).join(' ') +
   '<a href="https://poe2crafting.com/guides/poe2-reforging-bench-forgemarks">PoE2 Crafting · метки ↗</a>' +
   '<a href="https://mobalytics.gg/poe-2/guides/vaal-corrupting">Mobalytics · осквернение ↗</a>';
-let originButton;
+let originButton, originScope;
 function openRecipe(button,recipe) {
   originButton=button;
-  byId('returnPath').textContent=button.closest('#seasons') ? '← Вернуться к обзору лиги' : '← Вернуться к маршруту';
+  originScope=scope;
+  const destinations={farm:'к Атласу и фарму',seasons:'к обзору лиги',paths:'к маршруту'};
+  byId('returnPath').textContent='← Вернуться '+destinations[scope];
   query.value='';
   item.value='';
   changeScope('all',recipe);
@@ -195,12 +198,13 @@ routes.forEach((route,index)=>{
   byId('goals').append(button);
 });
 byId('returnPath').onclick=()=>{
-  changeScope(originButton.closest('#seasons') ? 'seasons' : 'paths');
+  changeScope(originScope);
   originButton.focus({preventScroll:true});
   originButton.scrollIntoView({block:'center'});
 };
 drawRoute(0);
 initLeagues();
+initFarm();
 changeScope('paths');
 
 function setupBench(recipe, ids) {

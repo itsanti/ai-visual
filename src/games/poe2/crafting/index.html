@@ -10,6 +10,7 @@
   <script defer src="recipes.js"></script>
   <script defer src="routes.js"></script>
   <script defer src="leagues.js"></script>
+  <script defer src="farm.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -28,7 +29,57 @@
       <button value="base" aria-pressed="false">Базовый крафт</button>
       <button value="league" aria-pressed="false">Механики лиги</button>
       <button value="seasons" aria-pressed="false">Обзор лиг</button>
+      <button value="farm" aria-pressed="false">Атлас и фарм</button>
     </div>
+    <section id="farm" hidden aria-label="Атлас и фарм">
+      <article>
+        <div class="kicker">01 · Постоянный прогресс</div>
+        <h2>Одно общее дерево и шесть отдельных</h2>
+        <p>Выбери узел на схеме. У каждого дерева свои очки. Можно развивать все шесть механик параллельно, а состав следующей карты менять перед каждым запуском.</p>
+        <div class="farm-layout">
+          <div id="atlasWheel" role="group" aria-label="Деревья Атласа"></div>
+          <div id="farmGuide" aria-live="polite"></div>
+        </div>
+      </article>
+      <article id="mapDevice">
+        <div class="kicker">02 · План фарма</div>
+        <h2>Что хочешь скрафтить?</h2>
+        <div id="farmGoals" role="group" aria-label="Цель крафта"></div>
+        <p id="planIntro"></p>
+        <div class="plan-grid">
+          <div>
+            <div class="kicker">Отметь, что уже есть</div>
+            <div id="supplies"></div>
+            <small>Нажми на название материала, чтобы открыть рецепт. Отметки сохраняются до перезагрузки страницы.</small>
+          </div>
+          <div>
+            <div class="kicker">Свойства путевого камня</div>
+        <div id="waystone" role="group" aria-label="Свойства путевого камня">
+          <button value="1">0–2 свойства<small>1 слот</small></button>
+          <button value="2">3–5 свойств<small>2 слота</small></button>
+          <button value="3">6+ свойств<small>3 слота</small></button>
+        </div>
+        <label class="city-option"><input id="cityBonus" type="checkbox"> Город 75+ · дополнительный слот от History of the Precursors</label>
+        <small>После Burning Monolith можно выбрать этот бонус в общем дереве. Явные модификаторы табличек будут слабее на 25%.</small>
+            <div id="farmResult" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="farmSteps"></div>
+        <details id="manualMap">
+          <summary>Проверить свою комбинацию табличек</summary>
+          <div id="tablets"></div>
+          <div id="comparison" aria-live="polite"></div>
+          <button id="usePlan">Подставить рекомендацию</button>
+        </details>
+        <p>План показывает источники материалов для обычных карт. Табличка добавляет событие и расходует заряд за запуск. Добыча зависит от прохождения и удачи.</p>
+        <div class="season-links">
+          <a href="https://poe2db.tw/us/Atlas_passive_skill">Пассивные умения ↗</a>
+          <a href="https://poe2db.tw/us/Version_1.0.0">Атлас 1.0 ↗</a>
+          <a href="https://poe2db.tw/us/Version_0.5.0">Правила сочетания ↗</a>
+          <a href="https://mobalytics.gg/poe-2/guides/towers-and-tablets">Слоты и таблички ↗</a>
+        </div>
+      </article>
+    </section>
     <section id="seasons" hidden aria-label="Обзор лиг">
       <label class="season-picker">Выбрать лигу <select id="season"></select></label>
       <div id="seasonGuide" aria-live="polite"></div>
