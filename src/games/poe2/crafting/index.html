@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Path of Exile 2 — Атлас крафта</title>
+  <meta name="description" content="Крафт и осквернение предметов в PoE 2. Базовые механики и перековка в лиге Conquerors of Wraeclast.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="materials.js"></script>
+  <script defer src="recipes.js"></script>
+  <script defer src="routes.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav><a href="../../../">‹ &nbsp; AI VISUAL</a><a href="#sources">Источники ↗</a></nav>
+      <div class="kicker">Path of Exile II <i></i> 1.0.0c</div>
+      <h1>Атлас крафта</h1>
+      <div class="league">Conquerors of Wraeclast</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="scope" role="group" aria-label="Набор механик">
+      <button value="paths" aria-pressed="true">Пути крафта</button>
+      <button value="all" aria-pressed="false">Все механики</button>
+      <button value="base" aria-pressed="false">Базовый крафт</button>
+      <button value="league" aria-pressed="false">Механики лиги</button>
+    </div>
+    <section id="paths" aria-label="Крафт по цели">
+      <div id="goals" role="group" aria-label="Что хочешь сделать?">
+      </div>
+      <div id="route"></div>
+    </section>
+    <div id="catalog" hidden>
+    <button id="returnPath" hidden>← Вернуться к маршруту</button>
+    <div class="filters">
+      <input id="query" type="search" aria-label="Поиск по названию или эффекту" placeholder="Поиск по названию или эффекту…">
+      <select id="item" aria-label="Тип предмета"><option value="">Все предметы</option></select>
+      <select id="group" aria-label="Механика"><option value="">Все категории</option></select>
+      <button id="clear">Сбросить</button>
+    </div>
+    <div class="workspace">
+      <section class="list">
+        <div class="bar">Способы крафта <output id="count"></output></div>
+        <div id="results"></div>
+      </section>
+      <article id="detail" tabindex="-1"></article>
+    </div>
+    </div>
+    <footer id="sources">
+      <h2>Источники и версия</h2>
+      <p>Срез данных PoE 2 на 19 декабря 2026 г. по доступным заметкам до 1.0.0c. Раздел лиги охватывает материалы из сокровищниц замков. Изменения общих механик в 1.0 относятся к базовому крафту.</p>
+      <p>Фильтр показывает семейства операций для выбранного класса. Точная применимость зависит от базы, уровня предмета, свободных мест и уже имеющихся свойств. В карточках ссылки ведут к описаниям материалов и таблицам модификаторов.</p>
+      <div id="refs"></div>
+      <p>Неофициальный справочник. Названия и данные — PoE2DB, значки предметов — Grinding Gear Games через PoE2DB.</p>
+    </footer>
+  </main>
+</body>
+</html>
